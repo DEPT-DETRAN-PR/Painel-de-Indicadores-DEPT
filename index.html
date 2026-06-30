@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Portal de Indicadores | DEPT </title>
+<meta name="description" content="Painéis de gestão da Divisão de Educação para o Trânsito do DETRAN-PR." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Flex:opsz,wght@8..144,400;8..144,700;8..144,900&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#">
+        <span class="brand-mark" aria-hidden="true">
+          <img src="assets/logo.png" class="logo-img" alt="DETRAN-PR">
+        </span>
+        <span class="brand-text">
+          <strong>DEPT</strong>
+          <small>Departamento Executivo da Escola Pública de Trânsito</small>
+        </span>
+      </a>
+      <div class="header-search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z"/></svg>
+        <input type="text" id="search" placeholder="Buscar painel" aria-label="Buscar painel" />
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap hero-inner">
+
+      <h1>Portal de Indicadores</h1>
+    </div>
+    <div class="hero-fade" aria-hidden="true"></div>
+  </section>
+  <main class="wrap panels" id="paineis">
+    <div class="section-head">
+      <h2>Dashboards disponíveis</h2>
+      <span class="rule"></span>
+    </div>
+
+    <div class="grid" id="grid">
+      <article class="card" data-nome="Relatório de Viagens">
+        <div class="thumb">
+          <div class="ph" aria-hidden="true">
+            <img src="assets/viagens.png" alt="Relatório de Viagens">
+          </div>
+        </div>
+        <div class="card-body">
+          <h3>Relatório de Viagens</h3>
+          <p>Gastos, solicitações e deslocamentos por divisão, categoria e período.</p>
+          <a class="btn" href="https://datastudio.google.com/s/j-81-uHcveE" target="_blank" rel="noopener">
+            Acessar Dashboard
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7zM5 5h6V3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2v-6h-2v6H5V5z"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <article class="card" data-nome="Alcance e Ações Educativas">
+        <div class="thumb">
+          <div class="ph" aria-hidden="true">
+            <img src="assets/Relalótro alcance educativos.png" alt="Alcance e Ações Educativas">
+          </div>
+        </div>
+        <div class="card-body">
+          <h3>Alcance e Ações Educativas</h3>
+          <p>Público atingido, campanhas, eventos e municípios impactados pela DEPT.</p>
+          <a class="btn" href="#" target="_blank" rel="noopener">
+            Acessar Dashboard
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7zM5 5h6V3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2v-6h-2v6H5V5z"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <article class="card" data-nome="Satisfação de Cursos e Palestras">
+        <div class="thumb">
+          <div class="ph" aria-hidden="true">
+            <img src="assets/cursos.png" alt="Satisfação de Cursos e Palestras">
+          </div>
+        </div>
+        <div class="card-body">
+          <h3>Satisfação de Cursos e Palestras</h3>
+          <p>Avaliações, nota média e índice de satisfação dos participantes.</p>
+          <a class="btn" href="https://datastudio.google.com/s/lS5XBAsy0dI" target="_blank" rel="noopener">
+            Acessar Dashboard
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7zM5 5h6V3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2v-6h-2v6H5V5z"/></svg>
+          </a>
+        </div>
+      </article>
+
+    </div>
+
+    <p class="empty" id="empty" hidden>Nenhum painel encontrado para essa busca.</p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span class="footer-brand"><span class="dot" aria-hidden="true"></span>DETRAN-PR - DEPT</span>
+      <span class="footer-upd">Desenvolvido por @Douglas Alves Ribeiro</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
