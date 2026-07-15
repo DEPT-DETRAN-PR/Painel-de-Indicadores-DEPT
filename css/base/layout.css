@@ -1,0 +1,28 @@
+.container{
+    width:min(1280px,90%);
+    margin:0 auto;
+}
+
+section{
+    padding:120px 0;
+}
+
+.story-section{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+}
+
+#hero{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+}
+
+#impact{
+    min-height:60vh;
+}
+
+#portal{
+    min-height:100vh;
+}
