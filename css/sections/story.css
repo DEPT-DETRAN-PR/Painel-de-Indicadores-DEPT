@@ -1,0 +1,247 @@
+/* =====================================================
+   STORY
+===================================================== */
+
+.story-section {
+  padding: 140px 0;
+}
+
+.story-section .container {
+  max-width: 1280px;
+}
+
+.section-tag {
+  display: inline-block;
+  margin-bottom: 20px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: #eaf4ff;
+  color: var(--color-primary);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.story-section h2 {
+  margin-bottom: 24px;
+  font-size: 3.6rem;
+  line-height: 1.15;
+  color: var(--color-title);
+}
+
+.story-text {
+  margin-bottom: 20px;
+  font-size: 1.2rem;
+  line-height: 1.8;
+  color: var(--color-text);
+}
+
+.story-highlight {
+  margin-top: 48px;
+  font-size: 1.4rem;
+  font-weight: 500;
+  color: var(--color-title);
+}
+
+/* =====================================================
+   STORY GRID (Padrão)
+===================================================== */
+
+.story-grid {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 60px;
+}
+
+.story-content {
+  flex: 1;
+  max-width: 560px;
+}
+
+.story-image {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.story-image img {
+  width: 100%;
+  max-width: 650px;
+  height: auto;
+}
+
+/* =====================================================
+   STORY 03
+===================================================== */
+
+#story-transformation .story-grid {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 80px;
+}
+
+#story-transformation .story-content {
+  flex: 1;
+  max-width: 600px;
+}
+
+#story-transformation .story-image {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* =====================================================
+   ANIMAÇÃO
+===================================================== */
+
+.transformation-animation {
+  position: relative;
+  width: 520px;
+  height: 380px;
+  margin: 0 auto;
+}
+
+/* Excel */
+
+.excel {
+  position: absolute;
+  width: 95px;
+  opacity: 0;
+  animation: excelMove 8s infinite;
+}
+
+.excel img {
+  width: 100%;
+  display: block;
+}
+
+.excel-1 {
+  left: 20px;
+  top: 30px;
+  animation-delay: 0s;
+}
+
+.excel-2 {
+  left: 20px;
+  top: 140px;
+  animation-delay: 0.25s;
+}
+
+.excel-3 {
+  left: 20px;
+  top: 250px;
+  animation-delay: 0.5s;
+}
+
+/* Banco */
+
+.database {
+  position: absolute;
+  left: 180px;
+  top: 120px;
+  width: 110px;
+  opacity: 0;
+  animation: databaseShow 8s infinite;
+}
+
+.database img {
+  width: 100%;
+}
+
+/* Dashboard */
+
+.dashboard {
+  position: absolute;
+  right: 0;
+  top: 40px;
+  width: 450px;
+  opacity: 0;
+  transform: scale(0.7);
+  animation: dashboardShow 8s infinite;
+}
+
+.dashboard img {
+  width: 100%;
+  border-radius: 14px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+}
+
+/* =====================================================
+   KEYFRAMES
+===================================================== */
+
+@keyframes excelMove {
+  0% {
+    opacity: 0;
+    transform: translateX(0);
+  }
+
+  10% {
+    opacity: 1;
+  }
+
+  35% {
+    opacity: 1;
+    transform: translateX(145px);
+  }
+
+  45% {
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes databaseShow {
+  0%,
+  32% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+
+  40% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  60% {
+    opacity: 1;
+  }
+
+  70% {
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes dashboardShow {
+  0%,
+  58% {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+
+  72% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  92% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
