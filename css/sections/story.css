@@ -6,21 +6,16 @@
   padding: 140px 0;
 }
 
-.story-section .container {
-  max-width: 1280px;
+.story-section--alt {
+  background: var(--color-surface);
 }
 
-.section-tag {
-  display: inline-block;
-  margin-bottom: 20px;
-  padding: 8px 16px;
-  border-radius: 999px;
-  background: #eaf4ff;
-  color: var(--color-primary);
-  font-size: 0.8rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+.story-section--pain {
+  background: #fdf4f3;
+}
+
+.story-section .container {
+  max-width: 1280px;
 }
 
 .story-section h2 {
@@ -53,6 +48,10 @@
   align-items: center;
   justify-content: space-between;
   gap: 60px;
+}
+
+.story-grid--reverse {
+  flex-direction: row-reverse;
 }
 
 .story-content {
@@ -244,4 +243,158 @@
   100% {
     opacity: 0;
   }
+}
+
+/* =====================================================
+   STORY 03 - MOCK DE BUSCA (o problema)
+===================================================== */
+
+.search-mock {
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+}
+
+.search-mock-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 14px 16px;
+  background: #f1f3f5;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.search-mock-bar .dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #d7dbe0;
+}
+
+.search-mock-input {
+  margin-left: 8px;
+  flex: 1;
+
+  font-size: 0.8rem;
+  font-family: "Roboto Mono", monospace;
+  color: var(--color-muted);
+
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.search-mock-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.search-mock-row span {
+  height: 10px;
+  border-radius: 4px;
+  background: #e9ecef;
+}
+
+.search-mock-row--active span {
+  background: #f6c9c4;
+}
+
+.search-mock-loading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 16px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #c0392b;
+}
+
+.spinner {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid #f6c9c4;
+  border-top-color: #c0392b;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =====================================================
+   STORY 05 - MOLDURA DE NAVEGADOR (dashboard real)
+===================================================== */
+
+.browser-frame {
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+
+.browser-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 10px 14px;
+  background: #f1f3f5;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.browser-bar .dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.dot-red {
+  background: #ff5f57;
+}
+
+.dot-yellow {
+  background: #febc2e;
+}
+
+.dot-green {
+  background: #28c840;
+}
+
+.browser-url {
+  margin-left: 10px;
+  flex: 1;
+
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  padding: 4px 10px;
+
+  font-size: 0.75rem;
+  font-family: "Roboto Mono", monospace;
+  color: var(--color-muted);
+}
+
+.browser-frame img {
+  width: 100%;
+  display: block;
 }

@@ -1,0 +1,20 @@
+/* =====================================================
+   SECTION HEADER - título + subtítulo centralizados
+===================================================== */
+
+.section-header {
+  text-align: center;
+  max-width: 620px;
+  margin: 0 auto var(--space-8);
+}
+
+.section-header h2 {
+  font-size: 2.2rem;
+  color: var(--color-title);
+  margin-bottom: var(--space-3);
+}
+
+.section-header p {
+  font-size: 1.1rem;
+  color: var(--color-text);
+}
