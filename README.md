@@ -1,8 +1,8 @@
 # Portal de Indicadores — DEPT (DETRAN-PR)
 
-Este é o front-end do **Portal de Indicadores** da Divisão de Educação para o Trânsito (DIEDU) / Departamento Executivo da Escola Pública de Trânsito (DEPT) do DETRAN-PR. 
+Este é o front-end do **Portal de Indicadores** do Departamento Executivo da Escola Pública de Trânsito (DEPT) do DETRAN-PR.
 
-O objetivo do projeto é centralizar e facilitar o acesso aos dashboards de gestão consolidados (via Google Looker Studio), apoiando o acompanhamento de ações, públicos e resultados da divisão.
+O objetivo do projeto é centralizar e facilitar o acesso aos dashboards de gestão consolidados (via Google Looker Studio), apoiando o acompanhamento de ações, públicos e resultados do departamento.
 
 ---
 
@@ -10,7 +10,7 @@ O objetivo do projeto é centralizar e facilitar o acesso aos dashboards de gest
 
 * **Centralização de Dashboards:** Acesso direto e organizado aos relatórios vitais da divisão.
 * **Busca em Tempo Real:** Filtragem dinâmica dos painéis por nome diretamente na barra de pesquisa (Vanilla JS).
-* **Métricas Animadas:** Contadores dinâmicos com suporte a acessibilidade (`prefers-reduced-motion`).
+* **Storytelling com Revelação por Scroll:** Conteúdo entra em cena conforme o usuário rola a página (`IntersectionObserver`), com suporte a acessibilidade (`prefers-reduced-motion`).
 * **Design Responsivo:** Interface otimizada para Desktop, Tablets e Smartphones, seguindo a identidade visual oficial baseada no portal do DETRAN-PR.
 
 ---
@@ -28,8 +28,19 @@ Este projeto foi desenvolvido utilizando tecnologias web nativas (**Vanilla Arch
 ## Estrutura de Arquivos
 
 ```text
-├── assets/                  # Imagens, logos e capturas de tela dos painéis
-├── index.html               # Estrutura principal da página
-├── style.css                # Estilizações globais e responsividade
-├── script.js                # Lógica da barra de busca e animações das métricas
-└── README.md                # Documentação do projeto
+├── assets/
+│   ├── logo.png / logo-header.png   # Logo oficial e versão recortada p/ o header
+│   └── images/
+│       ├── story/                   # Ilustrações e capturas usadas na narrativa
+│       └── dashboards/              # Capturas reais dos painéis do Portal
+├── css/
+│   ├── main.css                     # Ponto de entrada (@import de todo o resto)
+│   ├── base/                        # Reset, variáveis, tipografia, layout
+│   ├── components/                  # Botão, badge, card, section-header, mockup do dashboard
+│   └── sections/                    # Header, hero, storytelling, portal, footer
+├── js/
+│   └── main.js                      # Busca dos painéis + revelação por scroll
+├── docs/                            # Documentação de produto (visão, arquitetura, storyboard, componentes, animações)
+├── index.html                       # Estrutura principal da página
+└── README.md                        # Documentação do projeto
+```
