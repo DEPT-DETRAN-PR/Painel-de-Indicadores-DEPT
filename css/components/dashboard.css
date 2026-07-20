@@ -1,0 +1,298 @@
+/* ======================================================
+   DASHBOARD MOCK
+======================================================*/
+
+.dashboard-mock {
+  width: 100%;
+  max-width: 560px;
+
+  background: #fff;
+
+  border-radius: 24px;
+
+  padding: 28px;
+
+  border: 1px solid var(--color-border);
+
+  box-shadow: var(--shadow-lg);
+
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+
+  transform: rotate(-4deg);
+}
+
+/* HEADER */
+
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.dashboard-header h3 {
+  margin: 0;
+
+  font-size: 1.5rem;
+
+  line-height: 1.2;
+}
+
+.dashboard-header span {
+  color: var(--color-muted);
+
+  font-size: 0.85rem;
+}
+
+/* FILTROS */
+
+.dashboard-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.dashboard-filters span {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #f1f4f8;
+  border: 1px solid var(--color-border);
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--color-muted);
+}
+
+/* KPIs */
+
+.dashboard-kpis {
+  display: grid;
+
+  grid-template-columns: repeat(2, 1fr);
+
+  gap: 16px;
+}
+
+.kpi-card {
+  background: #f8fafc;
+
+  border: 1px solid var(--color-border);
+
+  border-radius: 16px;
+
+  padding: 18px;
+}
+
+.kpi-card span {
+  display: block;
+
+  color: var(--color-muted);
+
+  font-size: 0.85rem;
+
+  margin-bottom: 8px;
+}
+
+.kpi-card strong {
+  color: #5bae43;
+
+  font-size: 2rem;
+}
+
+/* GRÁFICO */
+
+.chart-large {
+  background: #f8fafc;
+
+  border: 1px solid var(--color-border);
+
+  border-radius: 18px;
+
+  padding: 18px;
+}
+
+.chart-title {
+  font-weight: 600;
+
+  margin-bottom: 20px;
+}
+
+.bars {
+  height: 180px;
+
+  display: flex;
+
+  align-items: flex-end;
+
+  justify-content: space-between;
+
+  gap: 10px;
+}
+
+.bar {
+  flex: 1;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.bar-value {
+  font-size: 0.62rem;
+  font-weight: 600;
+  color: var(--color-muted);
+}
+
+.bar-track {
+  width: 100%;
+  height: 130px;
+
+  display: flex;
+  align-items: flex-end;
+}
+
+.bar-fill {
+  width: 100%;
+  background: var(--color-primary);
+  border-radius: 6px 6px 0 0;
+}
+
+.bar-peak .bar-fill {
+  background: #5bae43;
+}
+
+.bar-peak .bar-value {
+  color: #5bae43;
+}
+
+.bar small {
+  font-size: 0.62rem;
+  font-weight: 500;
+  color: var(--color-muted);
+}
+
+/* PARTE INFERIOR */
+
+.chart-bottom {
+  display: grid;
+
+  grid-template-columns: 1fr 1fr;
+
+  gap: 16px;
+}
+
+.map-card,
+.pie-card {
+  background: #f8fafc;
+
+  border: 1px solid var(--color-border);
+
+  border-radius: 18px;
+
+  padding: 16px;
+
+  display: flex;
+  flex-direction: column;
+}
+
+.map-title {
+  font-weight: 600;
+  font-size: 0.85rem;
+
+  margin-bottom: 14px;
+}
+
+.heatmap {
+  position: relative;
+  flex: 1;
+  min-height: 78px;
+
+  background: #eef2f7;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.blob {
+  position: absolute;
+  left: 68%;
+  top: 55%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: #3ba55d;
+}
+
+.blob-outer {
+  width: 64px;
+  height: 64px;
+  opacity: 0.12;
+}
+
+.blob-mid {
+  width: 40px;
+  height: 40px;
+  opacity: 0.28;
+}
+
+.blob-hot {
+  width: 18px;
+  height: 18px;
+  opacity: 0.9;
+}
+
+.dot-small {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #3ba55d;
+  opacity: 0.5;
+  transform: translate(-50%, -50%);
+}
+
+.pie-card {
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+.pie-chart {
+  flex-shrink: 0;
+  width: 76px;
+
+  height: 76px;
+
+  border-radius: 50%;
+
+  background: conic-gradient(
+    var(--color-primary) 0 70%,
+
+    #d6dce5 70% 100%
+  );
+}
+
+.pie-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  font-size: 0.72rem;
+  color: var(--color-text);
+}
+
+.pie-legend .dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 6px;
+  border-radius: 50%;
+}
+
+.dot-primary {
+  background: var(--color-primary);
+}
+
+.dot-track {
+  background: #d6dce5;
+}

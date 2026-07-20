@@ -21,7 +21,7 @@ Este projeto foi desenvolvido utilizando tecnologias web nativas (**Vanilla Arch
 
 * **HTML5:** Estruturação semântica e acessível.
 * **CSS3:** Layout moderno utilizando Flexbox, Grid, Variáveis CSS (Custom Properties) e Media Queries para responsividade.
-* **JavaScript (ES5+):** Manipulação de DOM nativa para filtragem e animações, sem dependência de frameworks ou bibliotecas externas (como jQuery).
+* **JavaScript (ES5+):** Manipulação de DOM nativa para filtragem de painéis e revelação de conteúdo ao rolar a página (via `IntersectionObserver`), sem dependência de frameworks ou bibliotecas externas (como jQuery).
 
 ---
 

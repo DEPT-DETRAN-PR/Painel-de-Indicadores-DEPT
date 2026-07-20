@@ -1,108 +1,551 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
-<head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Portal de Indicadores | DEPT </title>
-<meta name="description" content="Painéis de gestão da Divisão de Educação para o Trânsito do DETRAN-PR." />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Flex:opsz,wght@8..144,400;8..144,700;8..144,900&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="style.css" />
-</head>
-<body>
-  <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="brand" href="#">
-        <span class="brand-mark" aria-hidden="true">
-          <img src="assets/logo.png" class="logo-img" alt="DETRAN-PR">
-        </span>
-        <span class="brand-text">
-          <strong>DEPT</strong>
-          <small>Departamento Executivo da Escola Pública de Trânsito</small>
-        </span>
-      </a>
-      <div class="header-search">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z"/></svg>
-        <input type="text" id="search" placeholder="Buscar painel" aria-label="Buscar painel" />
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Portal de Indicadores | DEPT</title>
+
+    <meta
+      name="description"
+      content="Portal institucional de indicadores do Departamento Executivo da Escola Pública de
+            Trânsito do DETRAN-PR."
+    />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="css/main.css" />
+  </head>
+
+  <body>
+    <!-- ================= HEADER ================= -->
+
+    <header id="header">
+      <div class="container">
+        <a href="#hero" class="logo">
+          <img src="assets/logo-header.png" alt="DETRAN-PR" />
+        </a>
+
+        <nav>
+          <a href="#story-intro">História</a>
+
+          <a href="#portal">Dashboards</a>
+        </nav>
       </div>
-    </div>
-  </header>
+    </header>
 
-  <section class="hero">
-    <div class="wrap hero-inner">
+    <!-- ================= HERO ================= -->
 
-      <h1>Portal de Indicadores</h1>
-    </div>
-    <div class="hero-fade" aria-hidden="true"></div>
-  </section>
-  <main class="wrap panels" id="paineis">
-    <div class="section-head">
-      <h2>Dashboards disponíveis</h2>
-      <span class="rule"></span>
-    </div>
+    <section id="hero">
+      <div class="container">
+        <div class="hero-content">
+          <h1>Portal de Indicadores</h1>
 
-    <div class="grid" id="grid">
-      <article class="card" data-nome="Relatório de Viagens">
-        <div class="thumb">
-          <div class="ph" aria-hidden="true">
-            <img src="assets/viagens.png" alt="Relatório de Viagens">
+          <p>
+            Transformando dados em informações estratégicas para apoiar a tomada
+            de decisão da Departamento Executivo da Escola Pública de Trânsito.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#story-intro" class="btn-primary"> Conheça a história </a>
+
+            <a href="#portal" class="btn-secondary"> Ir para os Dashboards </a>
           </div>
         </div>
-        <div class="card-body">
-          <h3>Relatório de Viagens</h3>
-          <p>Gastos, solicitações e deslocamentos por divisão, categoria e período.</p>
-          <a class="btn" href="https://datastudio.google.com/s/j-81-uHcveE" target="_blank" rel="noopener">
-            Acessar Dashboard
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7zM5 5h6V3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2v-6h-2v6H5V5z"/></svg>
-          </a>
-        </div>
-      </article>
 
-      <article class="card" data-nome="Alcance e Ações Educativas">
-        <div class="thumb">
-          <div class="ph" aria-hidden="true">
-            <img src="assets/Relalótro alcance educativos.png" alt="Alcance e Ações Educativas">
+        <div class="hero-preview">
+          <div class="dashboard-mock">
+            <div class="dashboard-header">
+              <div>
+                <h3>RELATÓRIO DE ALCANCE<br />E AÇÕES EDUCATIVAS</h3>
+              </div>
+            </div>
+
+            <div class="dashboard-filters">
+              <span>Mês</span>
+              <span>Município</span>
+              <span>Campanha</span>
+            </div>
+
+            <div class="dashboard-kpis">
+              <div class="kpi-card">
+                <span>Público atingido</span>
+
+                <strong>188.794</strong>
+              </div>
+
+              <div class="kpi-card">
+                <span>Campanhas</span>
+
+                <strong>7</strong>
+              </div>
+
+              <div class="kpi-card">
+                <span>Eventos</span>
+
+                <strong>72</strong>
+              </div>
+
+              <div class="kpi-card">
+                <span>Municípios</span>
+
+                <strong>131</strong>
+              </div>
+            </div>
+
+            <div class="chart-large">
+              <div class="chart-title">Público atingido por mês</div>
+
+              <div class="bars">
+                <div class="bar">
+                  <span class="bar-value">7,9 mil</span>
+                  <div class="bar-track">
+                    <span class="bar-fill" style="height: 27%"></span>
+                  </div>
+                  <small>Dez</small>
+                </div>
+
+                <div class="bar bar-peak">
+                  <span class="bar-value">106,2 mil</span>
+                  <div class="bar-track">
+                    <span class="bar-fill" style="height: 100%"></span>
+                  </div>
+                  <small>Jan</small>
+                </div>
+
+                <div class="bar">
+                  <span class="bar-value">6,8 mil</span>
+                  <div class="bar-track">
+                    <span class="bar-fill" style="height: 25%"></span>
+                  </div>
+                  <small>Fev</small>
+                </div>
+
+                <div class="bar">
+                  <span class="bar-value">17 mil</span>
+                  <div class="bar-track">
+                    <span class="bar-fill" style="height: 40%"></span>
+                  </div>
+                  <small>Mar</small>
+                </div>
+
+                <div class="bar">
+                  <span class="bar-value">2,3 mil</span>
+                  <div class="bar-track">
+                    <span class="bar-fill" style="height: 15%"></span>
+                  </div>
+                  <small>Abr</small>
+                </div>
+
+                <div class="bar">
+                  <span class="bar-value">42,3 mil</span>
+                  <div class="bar-track">
+                    <span class="bar-fill" style="height: 63%"></span>
+                  </div>
+                  <small>Mai</small>
+                </div>
+              </div>
+            </div>
+
+            <div class="chart-bottom">
+              <div class="map-card">
+                <div class="map-title">Público por município</div>
+
+                <div class="heatmap">
+                  <span class="blob blob-outer"></span>
+                  <span class="blob blob-mid"></span>
+                  <span class="blob blob-hot"></span>
+                  <span class="dot-small" style="left: 22%; top: 32%"></span>
+                  <span class="dot-small" style="left: 78%; top: 22%"></span>
+                  <span class="dot-small" style="left: 38%; top: 74%"></span>
+                </div>
+              </div>
+
+              <div class="pie-card">
+                <div class="pie-chart"></div>
+
+                <ul class="pie-legend">
+                  <li><span class="dot dot-primary"></span>Educativas</li>
+                  <li><span class="dot dot-track"></span>Outras</li>
+                </ul>
+              </div>
+            </div>
           </div>
         </div>
-        <div class="card-body">
-          <h3>Alcance e Ações Educativas</h3>
-          <p>Público atingido, campanhas, eventos e municípios impactados pela DEPT.</p>
-          <a class="btn" href="https://datastudio.google.com/s/sH_GnDiisdo" target="_blank" rel="noopener">
-            Acessar Dashboard
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7zM5 5h6V3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2v-6h-2v6H5V5z"/></svg>
-          </a>
-        </div>
-      </article>
+      </div>
+    </section>
 
-      <article class="card" data-nome="Satisfação de Cursos e Palestras">
-        <div class="thumb">
-          <div class="ph" aria-hidden="true">
-            <img src="assets/cursos.png" alt="Satisfação de Cursos e Palestras">
+    <!-- ================= STORY 01 ================= -->
+
+    <section id="story-intro" class="story-section">
+      <div class="container">
+        <h2>Toda decisão começa com dados.</h2>
+
+        <p class="story-text">
+          Todos os dias informações são registradas pelas equipes do
+          Departamento Executivo da Escola Pública de Trânsito.
+        </p>
+
+        <p class="story-text">
+          Eventos realizados, campanhas educativas, municípios atendidos e
+          milhares de pessoas alcançadas compõem uma base valiosa de
+          informações.
+        </p>
+
+        <p class="story-highlight">
+          Mas, para transformar dados em conhecimento, era necessário ir além
+          das planilhas.
+        </p>
+      </div>
+    </section>
+
+    <!-- ================= STORY 02 ================= -->
+
+    <section id="story-spreadsheets" class="story-section story-section--alt">
+      <div class="container story-grid">
+        <div class="story-content">
+          <h2>Antes, essas informações estavam organizadas em planilhas.</h2>
+
+          <p class="story-text">
+            Durante anos, os registros das ações educativas foram armazenados em
+            diferentes planilhas, documentos e arquivos distribuídos entre
+            equipes.
+          </p>
+
+          <p class="story-text">
+            Embora completas, essas informações exigiam tempo para localizar,
+            consolidar e identificar padrões que apoiassem a tomada de decisão.
+          </p>
+        </div>
+
+        <div class="story-image">
+          <img
+            src="assets/images/story/planilhas.png"
+            alt="Representação de planilhas e documentos"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= STORY 03 - O PROBLEMA ================= -->
+
+    <section id="story-pain" class="story-section story-section--pain">
+      <div class="container story-grid story-grid--reverse">
+        <div class="story-content">
+          <h2>Encontrar uma resposta podia levar o dia inteiro.</h2>
+
+          <p class="story-text">
+            Cada pergunta simples significava abrir arquivos, aplicar filtros
+            manuais e rolar página após página em busca de um único número.
+          </p>
+
+          <p class="story-text">
+            Comparar municípios ou meses exigia refazer o processo do zero,
+            sempre com o risco de errar uma célula.
+          </p>
+        </div>
+
+        <div class="story-image">
+          <div class="search-mock">
+            <div class="search-mock-bar">
+              <span class="dot"></span>
+              <span class="dot"></span>
+              <span class="dot"></span>
+              <div class="search-mock-input">
+                planilha_final_v3_REVISADA.xlsx
+              </div>
+            </div>
+
+            <div class="search-mock-row">
+              <span></span><span></span><span></span><span></span>
+            </div>
+            <div class="search-mock-row">
+              <span></span><span></span><span></span><span></span>
+            </div>
+            <div class="search-mock-row search-mock-row--active">
+              <span></span><span></span><span></span><span></span>
+            </div>
+            <div class="search-mock-row">
+              <span></span><span></span><span></span><span></span>
+            </div>
+
+            <div class="search-mock-loading">
+              <span class="spinner"></span>
+              Procurando...
+            </div>
           </div>
         </div>
-        <div class="card-body">
-          <h3>Satisfação de Cursos e Palestras</h3>
-          <p>Avaliações, nota média e índice de satisfação dos participantes.</p>
-          <a class="btn" href="https://datastudio.google.com/s/lS5XBAsy0dI" target="_blank" rel="noopener">
-            Acessar Dashboard
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7zM5 5h6V3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2v-6h-2v6H5V5z"/></svg>
-          </a>
+      </div>
+    </section>
+
+    <!-- ================= STORY 04 - TRANSFORMAÇÃO ================= -->
+
+    <section id="story-transformation" class="story-section story-section--alt">
+      <div class="container story-grid">
+        <div class="story-content">
+          <h2>A organização dos dados revelou novas possibilidades.</h2>
+
+          <p class="story-text">
+            Os registros passaram a ser estruturados em indicadores que apoiam
+            análises mais rápidas e confiáveis.
+          </p>
+
+          <p class="story-text">
+            Agora é possível acompanhar resultados, comparar municípios e
+            visualizar informações em um único ambiente.
+          </p>
         </div>
-      </article>
 
-    </div>
+        <div class="story-image">
+          <div class="transformation-animation">
+            <div class="excel excel-1">
+              <img src="assets/images/story/excel.png" alt="" />
+            </div>
 
-    <p class="empty" id="empty" hidden>Nenhum dashboard encontrado para essa busca.</p>
-  </main>
+            <div class="excel excel-2">
+              <img src="assets/images/story/excel.png" alt="" />
+            </div>
 
-  <footer class="site-footer">
-    <div class="wrap footer-inner">
-      <span class="footer-brand"><span class="dot" aria-hidden="true"></span>DETRAN-PR - DEPT</span>
-      <span class="footer-upd">Desenvolvido por @Douglas Alves Ribeiro</span>
-    </div>
-  </footer>
+            <div class="excel excel-3">
+              <img src="assets/images/story/excel.png" alt="" />
+            </div>
 
-  <script src="script.js"></script>
-</body>
+            <div class="database">
+              <img src="assets/images/story/database.png" alt="" />
+            </div>
+
+            <div class="dashboard">
+              <img src="assets/images/story/dashboard-preview.png" alt="" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= STORY 05 ================= -->
+
+    <section id="story-dashboard" class="story-section">
+      <div class="container story-grid story-grid--reverse">
+        <div class="story-content">
+          <h2>Agora é possível explorar os dados de diferentes formas.</h2>
+
+          <p class="story-text">
+            Os dashboards permitem navegar pelas informações utilizando filtros,
+            gráficos e indicadores atualizados em tempo real.
+          </p>
+
+          <p class="story-text">
+            Com poucos cliques é possível comparar municípios, acompanhar ações,
+            identificar tendências e apoiar a tomada de decisão.
+          </p>
+        </div>
+
+        <div class="story-image">
+          <div class="browser-frame">
+            <div class="browser-bar">
+              <span class="dot dot-red"></span>
+              <span class="dot dot-yellow"></span>
+              <span class="dot dot-green"></span>
+              <div class="browser-url">
+                lookerstudio.google.com/relatorio-alcance
+              </div>
+            </div>
+
+            <img
+              src="assets/images/story/dashboard-preview.png"
+              alt="Dashboard real do Portal de Indicadores"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PORTAL ================= -->
+
+    <section id="portal">
+      <div class="container">
+        <div class="section-header">
+          <h2>Portal de Dashboards</h2>
+
+          <p>
+            Acesse os painéis desenvolvidos pelo Departamento Executivo da
+            Escola Pública de Trânsito.
+          </p>
+        </div>
+
+        <div class="portal-search">
+          <svg viewBox="0 0 24 24">
+            <path
+              d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z"
+            />
+          </svg>
+          <input
+            type="search"
+            id="dashboard-search"
+            placeholder="Buscar dashboard pelo nome..."
+          />
+        </div>
+
+        <p class="portal-empty" id="portal-empty" hidden>
+          Nenhum dashboard encontrado.
+        </p>
+
+        <div class="dashboard-grid" id="dashboard-grid">
+          <div class="card" data-nome="Relatório de Alcance e Ações Educativas">
+            <div class="thumb">
+              <span class="tag">Educação</span>
+              <img
+                src="assets/images/dashboards/alcance-educativo.png"
+                alt="Prévia do Relatório de Alcance e Ações Educativas"
+              />
+            </div>
+            <div class="card-body">
+              <h3>Relatório de Alcance e Ações Educativas</h3>
+              <p>
+                Público atingido, campanhas, eventos e municípios alcançados
+                pelas ações educativas de trânsito.
+              </p>
+              <a
+                href="https://datastudio.google.com/reporting/1ed833c2-02b8-4ea2-98a4-a0cd0fa837e9"
+                class="btn"
+                target="_blank"
+                rel="noopener"
+              >
+                Acessar dashboard
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M5 19h14V5h-7V3h9v18H3V3h9v2H5v14zM14 3v2h3.586L9.293 13.293l1.414 1.414L19 6.414V10h2V3h-7z"
+                  />
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="card" data-nome="Relatório de Viagens">
+            <div class="thumb">
+              <span class="tag">Viagens</span>
+              <img
+                src="assets/images/dashboards/viagens.png"
+                alt="Prévia do Relatório de Viagens"
+              />
+            </div>
+            <div class="card-body">
+              <h3>Relatório de Viagens</h3>
+              <p>
+                Gastos, solicitações e ticket médio das viagens realizadas pelas
+                equipes da divisão.
+              </p>
+              <a
+                href="https://datastudio.google.com/reporting/471386fa-f688-4705-8188-9113b2f730d9"
+                class="btn"
+                target="_blank"
+                rel="noopener"
+              >
+                Acessar dashboard
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M5 19h14V5h-7V3h9v18H3V3h9v2H5v14zM14 3v2h3.586L9.293 13.293l1.414 1.414L19 6.414V10h2V3h-7z"
+                  />
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <div
+            class="card"
+            data-nome="Pesquisa de Satisfação de Cursos e Palestras"
+          >
+            <div class="thumb">
+              <span class="tag">Satisfação</span>
+              <img
+                src="assets/images/dashboards/cursos.png"
+                alt="Prévia da Pesquisa de Satisfação de Cursos e Palestras"
+              />
+            </div>
+            <div class="card-body">
+              <h3>Pesquisa de Satisfação de Cursos e Palestras</h3>
+              <p>
+                Nota média, total de cursos avaliados e nível de satisfação dos
+                participantes nas capacitações da DIEDU.
+              </p>
+              <a
+                href="https://datastudio.google.com/reporting/1b209ef4-a97b-45c9-a4d3-776e6230738c"
+                class="btn"
+                target="_blank"
+                rel="noopener"
+              >
+                Acessar dashboard
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M5 19h14V5h-7V3h9v18H3V3h9v2H5v14zM14 3v2h3.586L9.293 13.293l1.414 1.414L19 6.414V10h2V3h-7z"
+                  />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <img src="assets/logo-header.png" alt="DETRAN-PR" />
+          <p>
+            Portal de Indicadores do Departamento Executivo da Escola Pública de
+            Trânsito, centralizando os dashboards de gestão do DETRAN-PR.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Navegação</h4>
+          <a href="#hero">Início</a>
+          <a href="#story-intro">História</a>
+          <a href="#portal">Dashboards</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Dashboards</h4>
+          <a
+            href="https://datastudio.google.com/reporting/1ed833c2-02b8-4ea2-98a4-a0cd0fa837e9"
+            target="_blank"
+            rel="noopener"
+            >Relatório de Alcance e Ações Educativas</a
+          >
+          <a
+            href="https://datastudio.google.com/reporting/471386fa-f688-4705-8188-9113b2f730d9"
+            target="_blank"
+            rel="noopener"
+            >Relatório de Viagens</a
+          >
+          <a
+            href="https://datastudio.google.com/reporting/1b209ef4-a97b-45c9-a4d3-776e6230738c"
+            target="_blank"
+            rel="noopener"
+            >Pesquisa de Satisfação de Cursos e Palestras</a
+          >
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="container footer-bottom-inner">
+          <span
+            >© 2026 DETRAN-PR • Departamento Executivo da Escola Pública de
+            Trânsito</span
+          >
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+  </body>
 </html>
