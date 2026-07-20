@@ -296,3 +296,51 @@
 .dot-track {
   background: #d6dce5;
 }
+
+/* =====================================================
+   RESPONSIVIDADE
+===================================================== */
+
+@media (max-width: 900px) {
+  .dashboard-mock {
+    max-width: 480px;
+    padding: 20px;
+    gap: 18px;
+    transform: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .dashboard-header h3 {
+    font-size: 1.15rem;
+  }
+
+  .dashboard-kpis {
+    gap: 10px;
+  }
+
+  .kpi-card {
+    padding: 14px;
+  }
+
+  .kpi-card strong {
+    font-size: 1.5rem;
+  }
+
+  .bars {
+    height: 130px;
+    gap: 6px;
+  }
+
+  .bar-track {
+    height: 90px;
+  }
+
+  .bar-value {
+    display: none;
+  }
+
+  .chart-bottom {
+    grid-template-columns: 1fr;
+  }
+}
