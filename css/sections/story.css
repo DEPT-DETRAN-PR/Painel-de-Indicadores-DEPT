@@ -398,3 +398,82 @@
   width: 100%;
   display: block;
 }
+
+/* =====================================================
+   RESPONSIVIDADE
+===================================================== */
+
+@media (max-width: 900px) {
+  .story-section {
+    padding: 90px 0;
+  }
+
+  .story-section h2 {
+    font-size: 2.4rem;
+  }
+
+  .story-text {
+    font-size: 1.05rem;
+  }
+
+  .story-grid,
+  .story-grid--reverse,
+  #story-transformation .story-grid {
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  .story-content,
+  #story-transformation .story-content {
+    max-width: 100%;
+  }
+
+  .story-image,
+  #story-transformation .story-image {
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
+  }
+
+  .transformation-animation {
+    width: 300px;
+    height: 219px;
+    transform: scale(1);
+  }
+
+  .excel {
+    width: 55px;
+  }
+
+  .excel-1 {
+    left: 12px;
+    top: 17px;
+  }
+
+  .excel-2 {
+    left: 12px;
+    top: 81px;
+  }
+
+  .excel-3 {
+    left: 12px;
+    top: 144px;
+  }
+
+  .database {
+    left: 104px;
+    top: 69px;
+    width: 63px;
+  }
+
+  .dashboard {
+    top: 23px;
+    width: 260px;
+  }
+}
+
+@media (max-width: 480px) {
+  .story-section h2 {
+    font-size: 2rem;
+  }
+}
