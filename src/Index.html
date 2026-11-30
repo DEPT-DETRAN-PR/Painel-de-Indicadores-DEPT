@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <base target="_top">
+  <meta charset="utf-8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&family=Roboto+Mono:wght@500&display=swap" rel="stylesheet">
+  <script>
+    // Tema: 'claro', 'escuro' ou 'sistema' (padrão). Fica salvo no navegador de cada pessoa.
+    const TEMA_CHAVE = 'portal-indicadores-tema';
+    const sistemaEscuro = window.matchMedia('(prefers-color-scheme: dark)');
+    function temaEscolhido() { try { return localStorage.getItem(TEMA_CHAVE) || 'sistema'; } catch (e) { return 'sistema'; } }
+    function aplicarTema() {
+      const t = temaEscolhido();
+      const escuro = t === 'escuro' || (t === 'sistema' && sistemaEscuro.matches);
+      document.documentElement.dataset.tema = escuro ? 'escuro' : 'claro';
+      // Sinais que o detector de "página já escura" do Dark Reader reconhece (valem em todos os modos dele).
+      document.documentElement.dataset.theme = escuro ? 'dark' : 'light';
+      let esquema = document.querySelector('meta[name="color-scheme"]');
+      if (!esquema) {
+        esquema = document.createElement('meta');
+        esquema.name = 'color-scheme';
+        document.head.appendChild(esquema);
+      }
+      esquema.content = escuro ? 'dark' : 'light';
+      // No escuro, a extensão Dark Reader não mexe na página (marcação oficial dela, só no modo Dinâmico); no claro, ela age normalmente.
+      let trava = document.querySelector('meta[name="darkreader-lock"]');
+      if (escuro && !trava) {
+        trava = document.createElement('meta');
+        trava.name = 'darkreader-lock';
+        document.head.appendChild(trava);
+      } else if (!escuro && trava) {
+        trava.remove();
+      }
+    }
+    aplicarTema();
+  </script>
+  <?!= HtmlService.createHtmlOutputFromFile('Imagens').getContent() ?>
+  <style>
+    :root {
+      --azul: #005186;
+      --azul-escuro: #00406B;
+      --petroleo: #15346E;
+      --azul-claro: #50B9EC;
+      --verde: #53AF31;
+      --grafite: #3F4E55;
+      --noite: #0D2B45;
+      --fundo: #EEF2F6;
+      --papel: #FFFFFF;
+      --linha: #D9E1E8;
+      --texto: #1B2A33;
+      --texto-2: #4A5A63;
+      --erro: #B3261E;
+      --suave: #F7F9FB;
+      --borda-campo: #B9C5CF;
+      --placeholder: #5F6F78;
+      --azul-texto: #005186;
+      --azul-fundo: #E3F3FC;
+      --verde-texto: #2E6B1A;
+      --verde-fundo: #E6F4E0;
+      --alerta-fundo: #FBF1F0;
+      --alerta-traco: #F2C9C4;
+      --raio: 14px;
+      --ease: cubic-bezier(.16, 1, .3, 1);
+      color-scheme: light;
+    }
+    /* Tema escuro: o JS põe data-tema="escuro" quando a pessoa escolhe Escuro, ou Do sistema com o aparelho no escuro. */
+    :root[data-tema="escuro"] {
+      --fundo: #0F171D;
+      --papel: #18232B;
+      --linha: #2B3A44;
+      --texto: #E4EBF0;
+      --texto-2: #A3B3BD;
+      --erro: #F2B8B5;
+      --suave: #1D2A33;
+      --borda-campo: #3A4B56;
+      --placeholder: #7C8C96;
+      --azul-texto: #7DC3EE;
+      --azul-fundo: #12324A;
+      --verde-texto: #9AD27F;
+      --verde-fundo: #1C3416;
+      --alerta-fundo: #241A1C;
+      --alerta-traco: #5A3533;
+      color-scheme: dark;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--fundo); color: var(--texto);
+      font: 400 16px/1.5 Roboto, system-ui, sans-serif; -webkit-font-smoothing: antialiased;
+    }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+    /* Topo */
+    .topo { position: sticky; top: 0; z-index: 30; background: var(--papel); border-bottom: 1px solid var(--linha); }
+    .topo-in { max-width: 1120px; margin: 0 auto; padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .logo { height: 44px; width: auto; display: block; }
+    /* Logo clara (gerada da original, azul e cinza viram branco) só no tema escuro. */
+    .logo.clara, [data-tema="escuro"] .logo:not(.clara) { display: none; }
+    [data-tema="escuro"] .logo.clara { display: block; }
+    .topo-dir { display: flex; align-items: center; gap: 8px; position: relative; }
+    .nav { display: flex; gap: 4px; margin-right: 4px; }
+    .nav button { min-height: 36px; padding: 0 12px; border: 0; border-radius: 8px; background: none; color: var(--texto-2); font: 500 14px Roboto, sans-serif; cursor: pointer; }
+    .nav button:hover { background: var(--suave); color: var(--texto); }
+    .nav button:focus-visible { outline: 3px solid var(--azul-claro); outline-offset: 2px; }
+    .tema-botao { width: 36px; height: 36px; display: grid; place-items: center; border: 1px solid var(--linha); border-radius: 10px; background: var(--papel); color: var(--texto-2); cursor: pointer; }
+    .tema-botao:hover { background: var(--fundo); }
+    .tema-botao:focus-visible, .tema-menu button:focus-visible { outline: 3px solid var(--azul-claro); outline-offset: 2px; }
+    .tema-menu {
+      position: absolute; right: 0; top: calc(100% + 8px); z-index: 20; min-width: 190px; padding: 6px; margin: 0; list-style: none;
+      background: var(--papel); color: var(--texto); border: 1px solid var(--linha); border-radius: 12px; box-shadow: 0 12px 32px rgba(5, 20, 45, .22);
+    }
+    .tema-menu[hidden] { display: none; }
+    .tema-menu button { display: flex; align-items: center; gap: 10px; width: 100%; padding: 9px 10px; border: 0; border-radius: 8px; background: none; color: inherit; font: 500 14px Roboto, sans-serif; text-align: left; cursor: pointer; }
+    .tema-menu button:hover { background: var(--suave); }
+    .tema-menu button[aria-checked="true"] { color: var(--azul-texto); background: var(--azul-fundo); }
+    .tema-menu svg { flex: none; }
+
+    /* Botões */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 22px;
+      border-radius: 12px; border: 1px solid var(--linha); background: var(--papel); color: var(--texto);
+      font: 500 16px Roboto, sans-serif; cursor: pointer; white-space: nowrap; text-decoration: none; transition: background .2s, border-color .2s;
+    }
+    .btn:focus-visible { outline: 3px solid var(--azul-claro); outline-offset: 2px; }
+    .btn.verde { border-color: var(--verde); background: var(--verde); color: #fff; }
+    .btn.verde:hover { background: #45962A; }
+    .btn.contorno { border: 2px solid rgba(255, 255, 255, .4); background: none; color: #fff; }
+    .btn.contorno:hover { background: rgba(255, 255, 255, .12); border-color: rgba(255, 255, 255, .7); }
+
+    /* Abertura */
+    .abertura { position: relative; overflow: hidden; background: var(--petroleo); color: #fff; }
+    .abertura .container { display: flex; align-items: center; justify-content: space-between; gap: 56px; padding-top: 72px; padding-bottom: 96px; }
+    .abertura-texto { flex: 1; max-width: 560px; }
+    .abertura h1 { margin: 0 0 20px; font-size: clamp(36px, 5.4vw, 64px); font-weight: 900; letter-spacing: -.02em; line-height: 1.05; }
+    .abertura p { margin: 0 0 36px; font-size: 18px; line-height: 1.7; color: #C9D8EA; }
+    .abertura-botoes { display: flex; flex-wrap: wrap; gap: 12px; }
+    .abertura-previa { flex: 1; display: flex; justify-content: center; }
+
+    /* Painel de exemplo desenhado em HTML */
+    .mock {
+      width: 100%; max-width: 520px; padding: 24px; display: flex; flex-direction: column; gap: 18px;
+      background: var(--papel); color: var(--texto); border-radius: 22px; transform: rotate(-3deg);
+      box-shadow: 0 24px 60px rgba(5, 20, 45, .4);
+    }
+    .mock h3 { margin: 0; font-size: 20px; font-weight: 900; line-height: 1.2; }
+    .mock-filtros { display: flex; flex-wrap: wrap; gap: 6px; }
+    .mock-filtros span { padding: 4px 12px; border-radius: 999px; background: var(--suave); border: 1px solid var(--linha); font-size: 11px; font-weight: 500; color: var(--texto-2); }
+    .mock-kpis { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .kpi { padding: 14px 16px; background: var(--suave); border: 1px solid var(--linha); border-radius: 14px; }
+    .kpi span { display: block; margin-bottom: 4px; font-size: 12px; color: var(--texto-2); }
+    .kpi strong { font-size: 28px; font-weight: 900; color: var(--verde-texto); letter-spacing: -.01em; }
+    .mock-grafico { padding: 14px 16px; background: var(--suave); border: 1px solid var(--linha); border-radius: 14px; }
+    .mock-grafico b { display: block; margin-bottom: 12px; font-size: 13px; font-weight: 500; }
+    .barras { height: 130px; display: flex; align-items: flex-end; gap: 10px; }
+    .barra { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; height: 100%; justify-content: flex-end; }
+    .barra i { width: 100%; border-radius: 6px 6px 0 0; background: var(--azul); }
+    .barra.pico i { background: var(--verde); }
+    .barra small { font-size: 10px; font-weight: 500; color: var(--texto-2); }
+    .barra em { font-style: normal; font-size: 10px; font-weight: 500; color: var(--texto-2); }
+    .barra.pico em { color: var(--verde-texto); }
+
+    /* História */
+    .historia { padding: 120px 0; background: var(--fundo); }
+    .historia.alt { background: var(--papel); }
+    .historia.dor { background: var(--alerta-fundo); }
+    .historia h2 { margin: 0 0 24px; max-width: 18ch; font-size: clamp(30px, 4.4vw, 52px); font-weight: 900; letter-spacing: -.02em; line-height: 1.1; }
+    .historia .texto { margin: 0 0 18px; max-width: 60ch; font-size: 19px; line-height: 1.75; color: var(--texto-2); }
+    .historia .destaque { margin: 40px 0 0; max-width: 40ch; font-size: 24px; font-weight: 700; line-height: 1.4; color: var(--texto); border-left: 4px solid var(--verde); padding-left: 20px; }
+    .lado { display: flex; align-items: center; justify-content: space-between; gap: 64px; }
+    .lado.inverso { flex-direction: row-reverse; }
+    .lado > div { flex: 1; }
+    .lado h2 { max-width: none; }
+    .lado .figura { display: flex; justify-content: center; }
+    .figura img { display: block; width: 100%; max-width: 560px; height: auto; border-radius: 14px; }
+
+    .janela { width: 100%; max-width: 560px; background: var(--papel); border: 1px solid var(--linha); border-radius: 14px; overflow: hidden; box-shadow: 0 20px 50px rgba(13, 43, 69, .14); }
+    .janela-barra { display: flex; align-items: center; gap: 7px; padding: 11px 14px; background: var(--suave); border-bottom: 1px solid var(--linha); }
+    .janela-barra .p { width: 10px; height: 10px; border-radius: 50%; background: var(--linha); }
+    .janela-barra .p.r { background: #FF5F57; } .janela-barra .p.a { background: #FEBC2E; } .janela-barra .p.v { background: #28C840; }
+    .janela-url { flex: 1; min-width: 0; margin-left: 8px; padding: 4px 10px; border: 1px solid var(--linha); border-radius: 6px; background: var(--papel); font: 500 12px 'Roboto Mono', monospace; color: var(--texto-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .janela img { display: block; width: 100%; height: auto; }
+    .linha-mock { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; padding: 14px 16px; border-bottom: 1px solid var(--linha); }
+    .linha-mock span { height: 10px; border-radius: 4px; background: var(--linha); }
+    .linha-mock.achada span { background: var(--alerta-traco); }
+    .procurando { display: flex; align-items: center; gap: 10px; padding: 16px; font-size: 14px; font-weight: 500; color: var(--erro); }
+    .giro { width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--alerta-traco); border-top-color: var(--erro); animation: girar .8s linear infinite; }
+    @keyframes girar { to { transform: rotate(360deg); } }
+
+    /* Planilhas viram banco, banco vira painel */
+    .fluxo { position: relative; width: 520px; max-width: 100%; aspect-ratio: 520 / 380; }
+    .fluxo > div { position: absolute; opacity: 0; }
+    .fluxo img { display: block; width: 100%; height: auto; }
+    .fx { left: 4%; width: 18%; animation: fx 8s infinite; }
+    .fx.f1 { top: 8%; } .fx.f2 { top: 37%; animation-delay: .25s; } .fx.f3 { top: 66%; animation-delay: .5s; }
+    .fb { left: 35%; top: 32%; width: 21%; animation: fb 8s infinite; }
+    .fd { right: 0; top: 10%; width: 86%; animation: fd 8s infinite; }
+    .fd img { border-radius: 14px; box-shadow: 0 20px 40px rgba(13, 43, 69, .18); }
+    @keyframes fx { 0% { opacity: 0; transform: translateX(0); } 10% { opacity: 1; } 35% { opacity: 1; transform: translateX(150%); } 45%, 100% { opacity: 0; } }
+    @keyframes fb { 0%, 32% { opacity: 0; transform: scale(.6); } 40% { opacity: 1; transform: scale(1); } 60% { opacity: 1; } 70%, 100% { opacity: 0; } }
+    @keyframes fd { 0%, 58% { opacity: 0; transform: scale(.7); } 72% { opacity: 1; transform: scale(1); } 92% { opacity: 1; } 100% { opacity: 0; } }
+
+    /* Painéis */
+    .paineis { padding: 72px 0 72px; background: var(--fundo); scroll-margin-top: 60px; }
+    .paineis-topo { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px 32px; margin-bottom: 28px; }
+    .paineis-topo h2 { margin: 0; font-size: clamp(30px, 4vw, 44px); font-weight: 900; letter-spacing: -.02em; line-height: 1.1; }
+    .paineis-topo p { margin: 8px 0 0; color: var(--texto-2); }
+    .busca { position: relative; flex: 0 1 380px; }
+    .busca svg { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: var(--azul-texto); pointer-events: none; }
+    .busca input {
+      width: 100%; height: 52px; border: 1px solid var(--linha); border-radius: 12px; padding: 0 16px 0 48px;
+      font: 500 16px Roboto, sans-serif; color: var(--texto); background: var(--papel);
+    }
+    .busca input::placeholder { color: var(--placeholder); }
+    .busca input:focus { outline: 3px solid var(--azul-claro); outline-offset: 2px; }
+
+    /* Documento digital (cartão da divisão) */
+    /* Divisões dividem a linha de cima; o DEPT fica sozinho embaixo, na largura toda (como no Portal de Sistemas). */
+    .carteira { display: flex; flex-wrap: wrap; gap: 16px; }
+    .carteira .doc { flex: 1 1 240px; }
+    .carteira .geral { flex-basis: 100%; }
+    .doc {
+      --base: var(--azul);
+      position: relative; overflow: hidden; isolation: isolate;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 20px;
+      min-height: 170px; padding: 20px 22px; border: 0; border-radius: var(--raio);
+      background: var(--base); color: #fff; text-align: left; font: inherit;
+      box-shadow: 0 2px 4px rgba(13, 43, 69, .14), 0 14px 30px rgba(13, 43, 69, .20);
+    }
+    button.doc { cursor: pointer; transition: transform .3s var(--ease), box-shadow .3s var(--ease); }
+    button.doc:hover { transform: translateY(-4px); box-shadow: 0 4px 8px rgba(13, 43, 69, .16), 0 22px 40px rgba(13, 43, 69, .26); }
+    button.doc:active { transform: translateY(-1px) scale(.99); }
+    .doc:focus-visible { outline: 3px solid var(--azul-claro); outline-offset: 3px; }
+    .trama { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+    .trama .ondas { stroke: #fff; stroke-opacity: .11; stroke-width: .8; fill: none; transition: transform 1.8s var(--ease); }
+    button.doc:hover .ondas { transform: translateX(-28px); }
+    .marca { position: absolute; right: 22px; top: 50%; height: 78%; overflow: visible; width: auto; transform: translateY(-50%); z-index: -1; pointer-events: none; }
+    .marca .arco { fill: none; stroke: #fff; stroke-opacity: .16; stroke-width: 26; stroke-linecap: round; }
+    .marca .play { fill: var(--verde); stroke: var(--verde); stroke-width: 16; stroke-linejoin: round; opacity: .5; transition: transform .6s var(--ease); }
+    button.doc:hover .play { transform: translateX(10px); }
+    .doc-topo { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 13px; font-weight: 500; color: rgba(255, 255, 255, .85); }
+    .num { margin-top: 8px; font-family: 'Roboto Mono', monospace; font-size: 14px; color: rgba(255, 255, 255, .85); }
+    .sigla { margin: 0; font-size: clamp(44px, 5.2vw, 64px); font-weight: 900; letter-spacing: -.02em; line-height: 1; }
+    .cabeca { min-height: 150px; margin-bottom: 20px; }
+    .voltar {
+      display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 12px 0 8px; margin: -6px 0 0 -8px;
+      border: 0; border-radius: 8px; background: rgba(255, 255, 255, .12); color: #fff; font: 500 14px Roboto, sans-serif; cursor: pointer;
+      transition: background .2s;
+    }
+    .voltar:hover { background: rgba(255, 255, 255, .22); }
+    .voltar:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+    /* Cartão do painel */
+    .grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+    .painel { display: flex; flex-direction: column; background: var(--papel); border: 1px solid var(--linha); border-radius: var(--raio); overflow: hidden; transition: transform .3s var(--ease), box-shadow .3s var(--ease); }
+    .painel:hover { transform: translateY(-3px); box-shadow: 0 18px 36px rgba(13, 43, 69, .14); }
+    .capa { position: relative; aspect-ratio: 4 / 3; overflow: hidden; isolation: isolate; background: var(--base, var(--azul)); border-bottom: 1px solid var(--linha); }
+    .capa img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+    .capa .sem-print { position: absolute; inset: 0; display: grid; place-items: center; padding: 24px; color: #fff; text-align: center; font-weight: 900; font-size: 22px; line-height: 1.2; }
+    .etiqueta { position: absolute; left: 12px; bottom: 12px; z-index: 1; padding: 4px 10px; border-radius: 999px; background: rgba(13, 43, 69, .82); color: #fff; font-size: 12px; font-weight: 500; }
+    .painel-corpo { flex: 1; display: flex; flex-direction: column; gap: 8px; padding: 18px 20px 20px; }
+    .painel h3 { margin: 0; font-size: 18px; font-weight: 700; line-height: 1.3; }
+    .painel p { margin: 0; color: var(--texto-2); font-size: 15px; }
+    .painel .resp { font-size: 13px; color: var(--texto-2); }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 500; line-height: 1.5; background: var(--suave); color: var(--texto-2); border: 1px solid var(--linha); }
+    .chip.teste { background: var(--azul-fundo); color: var(--azul-texto); border-color: transparent; }
+    .abrir {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; margin-top: auto; padding: 0 18px;
+      border-radius: 10px; background: var(--azul); color: #fff; text-decoration: none; font-weight: 500; font-size: 15px;
+      transition: background .2s;
+    }
+    .abrir:hover { background: var(--azul-escuro); }
+    .abrir:focus-visible { outline: 3px solid var(--azul-claro); outline-offset: 2px; }
+    .vazio { padding: 28px 22px; margin: 0; color: var(--texto-2); background: var(--papel); border-radius: var(--raio); }
+    .resultado { margin: 0 0 16px; font-size: 14px; font-weight: 500; color: var(--texto-2); }
+
+    /* Gerenciamento (só admin) */
+    .btn:hover { background: var(--fundo); }
+    .btn:disabled { opacity: .6; cursor: progress; }
+    .btn.primario { border-color: var(--azul); background: var(--azul); color: #fff; }
+    .btn.primario:hover { background: var(--azul-escuro); }
+    .btn.peq { min-height: 40px; padding: 0 14px; font-size: 14px; border-radius: 10px; }
+    .gerenciar { color: var(--azul-texto); }
+    .folha { background: var(--papel); border: 1px solid var(--linha); border-radius: var(--raio); overflow: hidden; }
+    .folha-topo { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 16px; padding: 18px 22px; border-bottom: 1px solid var(--linha); }
+    .folha-topo h2 { margin: 0; font-size: 20px; font-weight: 700; }
+    .folha-topo p { margin: 2px 0 0; font-size: 14px; color: var(--texto-2); }
+    .folha-topo .botoes, .acoes { display: flex; gap: 8px; }
+    .item { display: grid; grid-template-columns: 96px 1fr auto; align-items: center; gap: 8px 20px; padding: 16px 22px; }
+    .item + .item { border-top: 1px solid var(--linha); }
+    .item h3 { margin: 0; font-size: 17px; font-weight: 700; line-height: 1.3; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .item p { margin: 4px 0 0; font-size: 14px; color: var(--texto-2); }
+    .miniatura { width: 96px; aspect-ratio: 4 / 3; border-radius: 8px; overflow: hidden; background: var(--suave); border: 1px solid var(--linha); display: grid; place-items: center; font-size: 11px; color: var(--texto-2); text-align: center; }
+    .miniatura img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+    .item.desligado h3, .item.desligado p { color: var(--texto-2); }
+    .item.desligado .miniatura { opacity: .5; }
+    .chip.no-ar { background: var(--verde-fundo); color: var(--verde-texto); border-color: transparent; }
+    .chip.fora { background: var(--fundo); color: var(--texto-2); }
+
+    .form .campos { display: grid; gap: 20px; padding: 22px; max-width: 720px; }
+    .campo { display: grid; gap: 6px; margin: 0; padding: 0; border: 0; min-width: 0; }
+    .campo > span, .campo legend { padding: 0; font-size: 14px; font-weight: 700; color: var(--texto); }
+    .campo small { font-size: 13px; color: var(--texto-2); }
+    .campo input[type="text"], .campo input[type="url"], .campo input[type="email"], .campo textarea {
+      width: 100%; padding: 11px 12px; border: 1px solid var(--borda-campo); border-radius: 10px; background: var(--papel);
+      font: 400 16px/1.4 Roboto, sans-serif; color: var(--texto); resize: vertical;
+    }
+    .campo input:focus, .campo textarea:focus { outline: 3px solid var(--azul-claro); outline-offset: 0; border-color: var(--azul); }
+    .campo input[aria-invalid="true"] { border-color: var(--erro); }
+    .duas { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .opcoes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 2px; }
+    .pilula { position: relative; }
+    .pilula input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+    .pilula span {
+      display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border: 1px solid var(--borda-campo); border-radius: 999px;
+      font-size: 15px; font-weight: 500; color: var(--texto); background: var(--papel); transition: background .15s, color .15s, border-color .15s;
+    }
+    .pilula input:checked + span { background: var(--azul); border-color: var(--azul); color: #fff; }
+    .pilula input:focus-visible + span { outline: 3px solid var(--azul-claro); outline-offset: 2px; }
+    .print-campo { display: grid; grid-template-columns: 200px 1fr; gap: 16px; align-items: center; }
+    .print-previa { aspect-ratio: 4 / 3; border-radius: 10px; overflow: hidden; border: 1px dashed var(--borda-campo); background: var(--suave); display: grid; place-items: center; font-size: 13px; color: var(--texto-2); text-align: center; padding: 0; }
+    .print-previa img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+    .print-acoes { display: grid; gap: 8px; justify-items: start; }
+    .print-acoes input[type="file"] { position: absolute; width: 1px; height: 1px; opacity: 0; }
+    .erro { margin: 0 22px; color: var(--erro); font-size: 14px; font-weight: 500; }
+    .erro:empty { display: none; }
+    .form-rodape { display: flex; justify-content: flex-end; gap: 8px; padding: 18px 22px; border-top: 1px solid var(--linha); margin-top: 18px; }
+    .aviso {
+      position: fixed; left: 50%; bottom: 24px; z-index: 40; transform: translate(-50%, 20px); opacity: 0; pointer-events: none;
+      padding: 12px 18px; border-radius: 10px; background: var(--petroleo); color: #fff; font-size: 15px; font-weight: 500;
+      box-shadow: 0 10px 28px rgba(5, 20, 45, .3); transition: opacity .25s, transform .35s var(--ease);
+    }
+    .aviso.mostrar { opacity: 1; transform: translate(-50%, 0); }
+
+    /* Rodapé */
+    .rodape { padding: 32px 0; background: var(--noite); color: #C9D8EA; font-size: 14px; }
+    .rodape .container { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+
+    /* Entrada ao rolar (só com JS; sem JS nada fica escondido) */
+    .surge { opacity: 0; transform: translateY(24px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
+    .surge.visto { opacity: 1; transform: none; }
+
+    ::view-transition-group(*) { animation-duration: .45s; animation-timing-function: cubic-bezier(.16, 1, .3, 1); }
+
+    @media (max-width: 900px) {
+      .abertura .container, .lado, .lado.inverso { flex-direction: column; align-items: stretch; gap: 40px; }
+      .abertura .container { padding-top: 48px; padding-bottom: 64px; text-align: center; }
+      .abertura-botoes { justify-content: center; }
+      .mock { transform: none; margin: 0 auto; }
+      .historia { padding: 80px 0; }
+      .historia h2 { max-width: none; }
+    }
+    @media (max-width: 760px) {
+      .nav { display: none; }
+      .logo { height: 36px; }
+      .container, .topo-in { padding-left: 16px; padding-right: 16px; }
+      .carteira { gap: 12px; }
+      .doc { min-height: 150px; }
+      .grade { grid-template-columns: 1fr; }
+      .busca { flex-basis: 100%; }
+      .abertura-botoes .btn { flex: 1; }
+      .mock { padding: 16px; }
+      .barra em { display: none; }
+      .gerenciar span { display: none; }
+      .gerenciar { padding: 0 10px; }
+      .item { grid-template-columns: 72px 1fr; padding: 16px; }
+      .miniatura { width: 72px; }
+      .acoes { grid-column: 1 / -1; }
+      .acoes .btn { flex: 1; }
+      .folha-topo, .form .campos, .form-rodape { padding-left: 16px; padding-right: 16px; }
+      .folha-topo .botoes { width: 100%; }
+      .folha-topo .botoes .btn { flex: 1; }
+      .duas, .print-campo { grid-template-columns: 1fr; }
+      .erro { margin: 0 16px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      button.doc, .trama .ondas, .marca .play, .painel { transition: none; }
+      button.doc:hover .ondas, button.doc:hover .play, .painel:hover { transform: none; }
+      .fx, .fb, .fd, .giro { animation: none; }
+      .fd { opacity: 1; }
+      ::view-transition-group(*) { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topo">
+    <div class="topo-in">
+      <?!= HtmlService.createHtmlOutputFromFile('Logo').getContent() ?>
+      <?!= HtmlService.createHtmlOutputFromFile('LogoClara').getContent() ?>
+      <div class="topo-dir">
+        <nav class="nav" aria-label="Seções">
+          <button type="button" data-ir="historia">História</button>
+          <button type="button" data-ir="paineis">Painéis</button>
+        </nav>
+        <div id="topo-acoes"></div>
+        <button type="button" class="tema-botao" id="tema-botao" aria-haspopup="true" aria-expanded="false" aria-controls="tema-menu" aria-label="Tema da tela"></button>
+        <ul class="tema-menu" id="tema-menu" role="menu" hidden></ul>
+      </div>
+    </div>
+  </header>
+
+  <section class="abertura">
+    <div class="container">
+      <div class="abertura-texto">
+        <h1 class="surge">Portal de Indicadores</h1>
+        <p class="surge">Transformando dados em informações estratégicas para apoiar a tomada de decisão do Departamento Executivo da Escola Pública de Trânsito.</p>
+        <div class="abertura-botoes surge">
+          <button type="button" class="btn verde" data-ir="historia">Conheça a história</button>
+          <button type="button" class="btn contorno" data-ir="paineis">Ir para os painéis</button>
+        </div>
+      </div>
+      <div class="abertura-previa surge" aria-hidden="true">
+        <div class="mock">
+          <h3>RELATÓRIO DE ALCANCE<br>E AÇÕES EDUCATIVAS</h3>
+          <div class="mock-filtros"><span>Mês</span><span>Município</span><span>Campanha</span></div>
+          <div class="mock-kpis">
+            <div class="kpi"><span>Público atingido</span><strong>188.794</strong></div>
+            <div class="kpi"><span>Campanhas</span><strong>7</strong></div>
+            <div class="kpi"><span>Eventos</span><strong>72</strong></div>
+            <div class="kpi"><span>Municípios</span><strong>131</strong></div>
+          </div>
+          <div class="mock-grafico">
+            <b>Público atingido por mês</b>
+            <div class="barras">
+              <div class="barra"><em>7,9 mil</em><i style="height:27%"></i><small>Dez</small></div>
+              <div class="barra pico"><em>106,2 mil</em><i style="height:100%"></i><small>Jan</small></div>
+              <div class="barra"><em>6,8 mil</em><i style="height:25%"></i><small>Fev</small></div>
+              <div class="barra"><em>17 mil</em><i style="height:40%"></i><small>Mar</small></div>
+              <div class="barra"><em>2,3 mil</em><i style="height:15%"></i><small>Abr</small></div>
+              <div class="barra"><em>42,3 mil</em><i style="height:63%"></i><small>Mai</small></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="historia" id="historia">
+    <div class="container">
+      <h2 class="surge">Toda decisão começa com dados.</h2>
+      <p class="texto surge">Todos os dias informações são registradas pelas equipes do Departamento Executivo da Escola Pública de Trânsito.</p>
+      <p class="texto surge">Eventos realizados, campanhas educativas, municípios atendidos e milhares de pessoas alcançadas compõem uma base valiosa de informações.</p>
+      <p class="destaque surge">Mas, para transformar dados em conhecimento, era necessário ir além das planilhas.</p>
+    </div>
+  </section>
+
+  <section class="historia alt">
+    <div class="container lado">
+      <div>
+        <h2 class="surge">Antes, essas informações estavam organizadas em planilhas.</h2>
+        <p class="texto surge">Durante anos, os registros das ações educativas foram armazenados em diferentes planilhas, documentos e arquivos distribuídos entre equipes.</p>
+        <p class="texto surge">Embora completas, essas informações exigiam tempo para localizar, consolidar e identificar padrões que apoiassem a tomada de decisão.</p>
+      </div>
+      <div class="figura surge"><img data-img="planilhas" alt="Representação de planilhas e documentos"></div>
+    </div>
+  </section>
+
+  <section class="historia dor">
+    <div class="container lado inverso">
+      <div>
+        <h2 class="surge">Encontrar uma resposta podia levar o dia inteiro.</h2>
+        <p class="texto surge">Cada pergunta simples significava abrir arquivos, aplicar filtros manuais e rolar página após página em busca de um único número.</p>
+        <p class="texto surge">Comparar municípios ou meses exigia refazer o processo do zero, sempre com o risco de errar uma célula.</p>
+      </div>
+      <div class="figura surge" aria-hidden="true">
+        <div class="janela">
+          <div class="janela-barra"><span class="p"></span><span class="p"></span><span class="p"></span><div class="janela-url">planilha_final_v3_REVISADA.xlsx</div></div>
+          <div class="linha-mock"><span></span><span></span><span></span><span></span></div>
+          <div class="linha-mock"><span></span><span></span><span></span><span></span></div>
+          <div class="linha-mock achada"><span></span><span></span><span></span><span></span></div>
+          <div class="linha-mock"><span></span><span></span><span></span><span></span></div>
+          <div class="procurando"><span class="giro"></span>Procurando...</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="historia alt">
+    <div class="container lado">
+      <div>
+        <h2 class="surge">A organização dos dados revelou novas possibilidades.</h2>
+        <p class="texto surge">Os registros passaram a ser estruturados em indicadores que apoiam análises mais rápidas e confiáveis.</p>
+        <p class="texto surge">Agora é possível acompanhar resultados, comparar municípios e visualizar informações em um único ambiente.</p>
+      </div>
+      <div class="figura surge" aria-hidden="true">
+        <div class="fluxo">
+          <div class="fx f1"><img data-img="excel" alt=""></div>
+          <div class="fx f2"><img data-img="excel" alt=""></div>
+          <div class="fx f3"><img data-img="excel" alt=""></div>
+          <div class="fb"><img data-img="database" alt=""></div>
+          <div class="fd"><img data-img="dashboard" alt=""></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="historia">
+    <div class="container lado inverso">
+      <div>
+        <h2 class="surge">Agora é possível explorar os dados de diferentes formas.</h2>
+        <p class="texto surge">Os painéis permitem navegar pelas informações utilizando filtros, gráficos e indicadores atualizados em tempo real.</p>
+        <p class="texto surge">Com poucos cliques é possível comparar municípios, acompanhar ações, identificar tendências e apoiar a tomada de decisão.</p>
+      </div>
+      <div class="figura surge">
+        <div class="janela">
+          <div class="janela-barra"><span class="p r"></span><span class="p a"></span><span class="p v"></span><div class="janela-url">lookerstudio.google.com/relatorio-alcance</div></div>
+          <img data-img="dashboard" alt="Painel real do Portal de Indicadores">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="paineis" id="paineis">
+    <div class="container">
+      <div class="paineis-topo">
+        <div>
+          <h2>Painéis</h2>
+          <p>Escolha a divisão ou procure pelo nome.</p>
+        </div>
+        <div class="busca">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="busca" type="search" placeholder="Procurar painel" aria-label="Procurar painel" autocomplete="off">
+        </div>
+      </div>
+      <div id="conteudo"></div>
+    </div>
+  </section>
+
+  <footer class="rodape">
+    <div class="container">
+      <span>DETRAN-PR · Departamento Executivo da Escola Pública de Trânsito</span>
+      <span>Portal de Indicadores</span>
+    </div>
+  </footer>
+
+  <div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+
+  <script>
+    let DADOS = <?!= dados ?>;
+    let PRINTS = {};
+    const conteudo = document.getElementById('conteudo');
+    const busca = document.getElementById('busca');
+    const reduzMovimento = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const esc = t => String(t || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const contagem = n => `${String(n).padStart(2, '0')} ${n === 1 ? 'painel' : 'painéis'}`;
+    const GERAL = 'DEPT';
+    const corDa = sigla => (DADOS.cards.find(c => c.sigla === sigla) || {}).cor || '#005186';
+
+    // Imagens do storytelling (embutidas em Imagens.html).
+    document.querySelectorAll('img[data-img]').forEach(img => { img.src = IMAGENS[img.dataset.img]; });
+
+    // Rolagem pelos botões (links com # não funcionam dentro do Apps Script).
+    document.addEventListener('click', e => {
+      const ir = e.target.closest('[data-ir]');
+      if (ir) document.getElementById(ir.dataset.ir).scrollIntoView({ behavior: reduzMovimento ? 'auto' : 'smooth' });
+    });
+
+    // Trama de segurança: ondas entrelaçadas, sempre as mesmas para a mesma sigla.
+    function trama(sigla, largo, semMarca) {
+      let h = 7;
+      for (const c of sigla) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+      const rnd = () => (h = (h * 1664525 + 1013904223) >>> 0) / 4294967296;
+      const W = largo ? 1280 : 640, H = 280;
+      const f = .010 + rnd() * .008, amp = 16 + rnd() * 12;
+      let ondas = '';
+      for (let i = 0; i < 22; i++) {
+        const y0 = 6 + i * 13, fase = i * .42 + rnd() * .3;
+        let d = '';
+        for (let x = -60; x <= W + 60; x += 10) d += `${d ? 'L' : 'M'}${x} ${(y0 + Math.sin(x * f + fase) * amp).toFixed(1)}`;
+        ondas += `<path d="${d}"/>`;
+      }
+      return `<svg class="trama" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <g class="ondas">${ondas}</g>
+      </svg>
+      ${semMarca ? '' : `<svg class="marca" viewBox="0 0 220 300" aria-hidden="true">
+        <path class="arco" d="M24 24H96A126 126 0 0 1 96 276H24"/>
+        <path class="play" d="M60 106V194L126 150Z"/>
+      </svg>`}`;
+    }
+
+    function estiloDoc(c) {
+      return `--base:${esc(c.cor)};view-transition-name:doc-${esc(c.sigla)}`;
+    }
+
+    function cartao(c) {
+      const geral = c.sigla === GERAL;
+      return `<button class="doc${geral ? ' geral' : ''}" style="${estiloDoc(c)}" data-sigla="${esc(c.sigla)}">
+        ${trama(c.sigla, geral)}
+        <div class="doc-topo">${geral ? 'Departamento' : 'Divisão'}</div>
+        <div>
+          <h3 class="sigla">${esc(c.sigla)}</h3>
+          <div class="num">${contagem(c.paineis.length)}</div>
+        </div>
+      </button>`;
+    }
+
+    function capa(p) {
+      const etiqueta = p.tema ? `<span class="etiqueta">${esc(p.tema)}</span>` : '';
+      if (PRINTS[p.id]) return `<div class="capa">${etiqueta}<img src="${PRINTS[p.id]}" alt="Prévia do painel ${esc(p.nome)}"></div>`;
+      return `<div class="capa" style="--base:${esc(corDa(p.divisao))}">${trama(p.divisao, false, true)}${etiqueta}<div class="sem-print">${esc(p.nome)}</div></div>`;
+    }
+
+    function cartaoPainel(p, comDivisao) {
+      const chips = (comDivisao ? `<span class="chip">${esc(p.divisao)}</span>` : '')
+        + (p.status === 'Em teste' ? '<span class="chip teste">Em teste</span>' : '');
+      return `<article class="painel" data-painel="${esc(p.id)}">
+        ${capa(p)}
+        <div class="painel-corpo">
+          ${chips ? `<div class="chips">${chips}</div>` : ''}
+          <h3>${esc(p.nome)}</h3>
+          ${p.descricao ? `<p>${esc(p.descricao)}</p>` : ''}
+          ${p.responsavel ? `<div class="resp">Responsável: ${esc(p.responsavel)}</div>` : ''}
+          <a class="abrir" href="${esc(p.url)}" target="_blank" rel="noopener">Abrir painel
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+          </a>
+        </div>
+      </article>`;
+    }
+
+    function trocar(render) {
+      if (document.startViewTransition && !reduzMovimento) return document.startViewTransition(render).finished;
+      render();
+      return Promise.resolve();
+    }
+
+    let telaAtual = () => inicio();
+
+    function inicio() {
+      telaAtual = inicio;
+      conteudo.innerHTML = DADOS.cards.length
+        ? `<div class="carteira">${[...DADOS.cards.filter(c => c.sigla !== GERAL), ...DADOS.cards.filter(c => c.sigla === GERAL)].map(cartao).join('')}</div>`
+        : '<p class="vazio">Nenhum painel publicado ainda.</p>';
+    }
+
+    function abrirDivisao(sigla) {
+      telaAtual = () => abrirDivisao(sigla);
+      const c = DADOS.cards.find(c => c.sigla === sigla);
+      conteudo.innerHTML = `<section class="doc cabeca" style="${estiloDoc(c)}">
+          ${trama(c.sigla, true)}
+          <div class="doc-topo">
+            <button class="voltar" data-acao="voltar">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+              Todas as divisões
+            </button>
+          </div>
+          <div>
+            <h3 class="sigla">${esc(c.sigla)}</h3>
+            <div class="num">${contagem(c.paineis.length)}</div>
+          </div>
+        </section>
+        <div class="grade">${c.paineis.map(p => cartaoPainel(p, false)).join('')}</div>`;
+      conteudo.querySelector('.voltar').focus({ preventScroll: true });
+    }
+
+    function buscar(termo) {
+      telaAtual = () => buscar(termo);
+      const t = termo.toLowerCase();
+      const achados = DADOS.cards.flatMap(c => c.paineis)
+        .filter(p => [p.nome, p.descricao, p.tema, p.divisao].join(' ').toLowerCase().includes(t));
+      conteudo.innerHTML = `<p class="resultado">${achados.length ? `${achados.length} ${achados.length === 1 ? 'painel encontrado' : 'painéis encontrados'}` : 'Nenhum painel encontrado'}</p>
+        ${achados.length
+          ? `<div class="grade">${achados.map(p => cartaoPainel(p, true)).join('')}</div>`
+          : `<p class="vazio">Nada com "${esc(termo)}". Tente outra palavra ou escolha uma divisão.</p>`}`;
+    }
+
+    function irParaPaineis() {
+      document.getElementById('paineis').scrollIntoView({ behavior: reduzMovimento ? 'auto' : 'smooth' });
+    }
+
+    // Prints vêm do Drive depois que a página abre; até lá o cartão mostra a capa colorida.
+    function buscarPrints() {
+      google.script.run.withSuccessHandler(prints => {
+        PRINTS = prints || {};
+        // Não redesenha o formulário aberto (perderia o que está sendo digitado).
+        if (Object.keys(PRINTS).length && !conteudo.querySelector('form')) telaAtual();
+      }).carregarPrints();
+    }
+    buscarPrints();
+
+    // ---------- Gerenciamento (só admin) ----------
+
+    const SITUACOES = [['Ativo', 'No ar'], ['Em teste', 'Em teste'], ['Desativado', 'Fora do ar']];
+    const rotuloSituacao = st => (SITUACOES.find(([v]) => v === st) || [st, st])[1];
+    const classeSituacao = st => ({ 'Ativo': 'no-ar', 'Em teste': 'teste', 'Desativado': 'fora' }[st] || 'fora');
+    const LARGURA_PRINT = 1200;
+    let novaImagem = null;
+
+    function gerenciar() {
+      telaAtual = gerenciar;
+      const todos = [...DADOS.todos].sort((a, b) => a.nome.localeCompare(b.nome));
+      const visiveis = todos.filter(p => p.status !== 'Desativado').length;
+      conteudo.innerHTML = `<div class="folha">
+        <div class="folha-topo">
+          <div>
+            <h2>Gerenciar painéis</h2>
+            <p>${todos.length} ${todos.length === 1 ? 'cadastrado' : 'cadastrados'} · ${visiveis} no portal</p>
+          </div>
+          <div class="botoes">
+            <button class="btn peq" data-acao="voltar">Voltar ao portal</button>
+            <button class="btn peq primario" data-acao="novo">Novo painel</button>
+          </div>
+        </div>
+        ${todos.length ? todos.map(p => `<article class="item${p.status === 'Desativado' ? ' desligado' : ''}">
+          <div class="miniatura">${PRINTS[p.id] ? `<img src="${PRINTS[p.id]}" alt="">` : (p.print ? 'Com print' : 'Sem print')}</div>
+          <div>
+            <h3>${esc(p.nome)} <span class="chip ${classeSituacao(p.status)}">${rotuloSituacao(p.status)}</span></h3>
+            <p>Aparece em: ${esc(p.divisao)}${p.tema ? ` · ${esc(p.tema)}` : ''}</p>
+          </div>
+          <div class="acoes">
+            <button class="btn peq" data-editar="${esc(p.id)}">Editar</button>
+            <button class="btn peq" data-alternar="${esc(p.id)}">${p.status === 'Desativado' ? 'Colocar no ar' : 'Tirar do ar'}</button>
+          </div>
+        </article>`).join('') : '<p class="vazio">Nenhum painel cadastrado ainda. Comece em "Novo painel".</p>'}
+      </div>`;
+    }
+
+    function formulario(id) {
+      novaImagem = null;
+      const p = DADOS.todos.find(x => x.id === id)
+        || { nome: '', descricao: '', tema: '', url: '', divisao: '', responsavel: '', status: 'Ativo', print: '' };
+      const previa = PRINTS[p.id] ? `<img src="${PRINTS[p.id]}" alt="Print atual">` : (p.print ? 'Print salvo (aparece quando o painel está no ar)' : 'Sem print');
+      conteudo.innerHTML = `<form class="folha form" novalidate>
+        <div class="folha-topo"><h2>${id ? 'Editar painel' : 'Novo painel'}</h2></div>
+        <div class="campos">
+          <label class="campo"><span>Nome do painel</span>
+            <input type="text" name="nome" maxlength="80" value="${esc(p.nome)}" required></label>
+          <label class="campo"><span>O que ele mostra</span>
+            <textarea name="descricao" rows="2" maxlength="220">${esc(p.descricao)}</textarea>
+            <small>Uma frase curta. Aparece embaixo do nome no portal.</small></label>
+          <div class="duas">
+            <label class="campo"><span>Tema</span>
+              <input type="text" name="tema" maxlength="24" value="${esc(p.tema)}" placeholder="Ex.: Educação">
+              <small>Etiqueta que aparece sobre o print. Opcional.</small></label>
+            <label class="campo"><span>Responsável</span>
+              <input type="email" name="responsavel" value="${esc(p.responsavel)}" placeholder="nome@detran.pr.gov.br">
+              <small>Quem procurar se o painel der problema.</small></label>
+          </div>
+          <label class="campo"><span>Link do painel</span>
+            <input type="url" name="url" value="${esc(p.url)}" placeholder="https://lookerstudio.google.com/reporting/..." required>
+            <small>O link de compartilhamento do Looker Studio. Precisa começar com https://</small></label>
+          <fieldset class="campo"><legend>Divisão</legend>
+            <div class="opcoes">${DADOS.divisoes.map(d => `<label class="pilula"><input type="radio" name="divisao" value="${esc(d)}"${p.divisao === d ? ' checked' : ''}><span>${esc(d)}</span></label>`).join('')}</div>
+            <small>O card onde o painel vai aparecer.</small></fieldset>
+          <fieldset class="campo"><legend>Situação</legend>
+            <div class="opcoes">${SITUACOES.map(([v, r]) => `<label class="pilula"><input type="radio" name="status" value="${v}"${p.status === v ? ' checked' : ''}><span>${r}</span></label>`).join('')}</div>
+            <small>"Em teste" aparece com selo. "Fora do ar" some do portal, mas continua guardado aqui.</small></fieldset>
+          <fieldset class="campo"><legend>Print do painel</legend>
+            <div class="print-campo">
+              <div class="print-previa" id="print-previa">${previa}</div>
+              <div class="print-acoes">
+                <input type="file" id="print-arquivo" accept="image/png,image/jpeg,image/webp">
+                <label class="btn peq" for="print-arquivo">${p.print ? 'Trocar print' : 'Escolher print'}</label>
+                <small>Uma captura de tela do painel aberto. A imagem é reduzida antes de enviar.</small>
+              </div>
+            </div></fieldset>
+        </div>
+        <p class="erro" role="alert"></p>
+        <div class="form-rodape">
+          <button type="button" class="btn peq" data-acao="gerenciar">Cancelar</button>
+          <button type="submit" class="btn peq primario">Salvar</button>
+        </div>
+      </form>`;
+      const form = conteudo.querySelector('form');
+      form.dataset.id = id || '';
+      irParaPaineis();
+      form.nome.focus({ preventScroll: true });
+    }
+
+    /** Reduz o print para no máximo LARGURA_PRINT de largura e devolve { dados, tipo, url }. */
+    async function reduzirImagem(arquivo) {
+      const bitmap = await createImageBitmap(arquivo);
+      const largura = Math.min(LARGURA_PRINT, bitmap.width);
+      const canvas = document.createElement('canvas');
+      canvas.width = largura;
+      canvas.height = Math.round(bitmap.height * largura / bitmap.width);
+      canvas.getContext('2d').drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+      let url = canvas.toDataURL('image/webp', .85);
+      if (!url.startsWith('data:image/webp')) url = canvas.toDataURL('image/jpeg', .88);
+      const [cabeca, dados] = url.split(',');
+      return { dados, tipo: cabeca.slice(5, cabeca.indexOf(';')), url };
+    }
+
+    function lerFormulario(form) {
+      const marcado = nome => (form.querySelector(`[name="${nome}"]:checked`) || {}).value || '';
+      return {
+        id: form.dataset.id || null,
+        nome: form.nome.value.trim(),
+        descricao: form.descricao.value.trim(),
+        tema: form.tema.value.trim(),
+        url: form.url.value.trim(),
+        responsavel: form.responsavel.value.trim(),
+        divisao: marcado('divisao'),
+        status: marcado('status'),
+      };
+    }
+
+    function validar(form, p) {
+      form.querySelectorAll('[aria-invalid]').forEach(el => el.removeAttribute('aria-invalid'));
+      const falhas = [];
+      if (!p.nome) falhas.push(['nome', 'Informe o nome do painel.']);
+      if (!/^https:\/\//.test(p.url)) falhas.push(['url', 'O link precisa começar com https://']);
+      if (!p.divisao) falhas.push([null, 'Escolha a divisão.']);
+      falhas.forEach(([campo]) => campo && form[campo].setAttribute('aria-invalid', 'true'));
+      const primeiro = form.querySelector('[aria-invalid]');
+      if (primeiro) primeiro.focus();
+      return falhas.map(([, msg]) => msg).join(' ');
+    }
+
+    function salvar(p, imagem, botao, textoBotao, aoSalvar, aoFalhar) {
+      botao.disabled = true;
+      botao.textContent = textoBotao;
+      google.script.run
+        .withSuccessHandler(novos => { DADOS = novos; aoSalvar(); if (imagem) buscarPrints(); })
+        .withFailureHandler(err => { botao.disabled = false; aoFalhar(err.message || String(err)); })
+        .salvarPeloPortal(p, imagem);
+    }
+
+    let avisoTempo;
+    function aviso(texto) {
+      const el = document.getElementById('aviso');
+      el.textContent = texto;
+      el.classList.add('mostrar');
+      clearTimeout(avisoTempo);
+      avisoTempo = setTimeout(() => el.classList.remove('mostrar'), 3200);
+    }
+
+    if (DADOS.admin) {
+      document.getElementById('topo-acoes').innerHTML = `<button class="btn peq gerenciar" data-acao="gerenciar" aria-label="Gerenciar painéis">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>
+        <span>Gerenciar painéis</span></button>`;
+    }
+
+    // ---------- Entrada ao rolar ----------
+
+    if (!reduzMovimento && 'IntersectionObserver' in window) {
+      const observador = new IntersectionObserver(entradas => entradas.forEach(en => {
+        if (!en.isIntersecting) return;
+        en.target.classList.add('visto');
+        observador.unobserve(en.target);
+      }), { threshold: .12, rootMargin: '0px 0px -40px 0px' });
+      document.querySelectorAll('.surge').forEach(el => {
+        const irmaos = [...el.parentElement.children].filter(x => x.classList.contains('surge'));
+        el.style.transitionDelay = (irmaos.indexOf(el) * .08).toFixed(2) + 's';
+        observador.observe(el);
+      });
+    } else {
+      document.querySelectorAll('.surge').forEach(el => el.classList.add('visto'));
+    }
+
+    // ---------- Tema ----------
+
+    const ICONES_TEMA = {
+      claro: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+      escuro: '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',
+      sistema: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',
+    };
+    const NOMES_TEMA = { claro: 'Claro', escuro: 'Escuro', sistema: 'Do sistema' };
+    const iconeTema = (t, tam) => `<svg width="${tam}" height="${tam}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONES_TEMA[t]}</svg>`;
+    const temaBotao = document.getElementById('tema-botao');
+    const temaMenu = document.getElementById('tema-menu');
+
+    function desenharTema() {
+      const t = temaEscolhido();
+      temaBotao.innerHTML = iconeTema(t, 18);
+      temaBotao.title = 'Tema: ' + NOMES_TEMA[t];
+      temaMenu.innerHTML = Object.keys(NOMES_TEMA).map(op =>
+        `<li role="none"><button type="button" role="menuitemradio" aria-checked="${op === t}" data-tema-opcao="${op}">${iconeTema(op, 16)}${NOMES_TEMA[op]}</button></li>`).join('');
+    }
+    function abrirMenuTema(abrir) {
+      temaMenu.hidden = !abrir;
+      temaBotao.setAttribute('aria-expanded', abrir);
+      if (abrir) temaMenu.querySelector('[aria-checked="true"]').focus();
+    }
+    temaBotao.addEventListener('click', () => abrirMenuTema(temaMenu.hidden));
+    temaMenu.addEventListener('click', e => {
+      const op = e.target.closest('[data-tema-opcao]');
+      if (!op) return;
+      try { localStorage.setItem(TEMA_CHAVE, op.dataset.temaOpcao); } catch (erro) { /* sem armazenamento: vale só até recarregar */ }
+      aplicarTema();
+      desenharTema();
+      abrirMenuTema(false);
+      temaBotao.focus();
+    });
+    document.addEventListener('click', e => { if (!temaMenu.hidden && !e.target.closest('.topo-dir')) abrirMenuTema(false); });
+    sistemaEscuro.addEventListener('change', aplicarTema);
+    desenharTema();
+
+    // ---------- Eventos ----------
+
+    document.addEventListener('click', e => {
+      const doc = e.target.closest('button.doc');
+      if (doc) {
+        trocar(() => abrirDivisao(doc.dataset.sigla)).then(irParaPaineis);
+        return;
+      }
+      const acao = e.target.closest('[data-acao]');
+      if (acao) {
+        const qual = acao.dataset.acao;
+        if (qual === 'voltar') trocar(inicio);
+        if (qual === 'gerenciar') { busca.value = ''; gerenciar(); irParaPaineis(); }
+        if (qual === 'novo') formulario(null);
+        return;
+      }
+      const editar = e.target.closest('[data-editar]');
+      if (editar) { formulario(editar.dataset.editar); return; }
+      const alternar = e.target.closest('[data-alternar]');
+      if (alternar) {
+        const p = DADOS.todos.find(x => x.id === alternar.dataset.alternar);
+        const status = p.status === 'Desativado' ? 'Ativo' : 'Desativado';
+        salvar({ ...p, status }, null, alternar, '...',
+          () => { gerenciar(); aviso(`${p.nome} ${status === 'Desativado' ? 'saiu do ar' : 'voltou ao ar'}.`); buscarPrints(); },
+          msg => { alternar.textContent = p.status === 'Desativado' ? 'Colocar no ar' : 'Tirar do ar'; aviso(msg); });
+      }
+    });
+
+    conteudo.addEventListener('change', async e => {
+      if (e.target.id !== 'print-arquivo' || !e.target.files[0]) return;
+      const previa = document.getElementById('print-previa');
+      const erro = conteudo.querySelector('.erro');
+      try {
+        previa.textContent = 'Preparando...';
+        novaImagem = await reduzirImagem(e.target.files[0]);
+        previa.innerHTML = `<img src="${novaImagem.url}" alt="Novo print">`;
+        erro.textContent = '';
+      } catch (falha) {
+        novaImagem = null;
+        previa.textContent = 'Não deu para ler essa imagem.';
+        erro.textContent = 'Escolha um arquivo PNG, JPG ou WebP.';
+      }
+    });
+
+    conteudo.addEventListener('submit', e => {
+      e.preventDefault();
+      const form = e.target;
+      const p = lerFormulario(form);
+      const erro = form.querySelector('.erro');
+      erro.textContent = validar(form, p);
+      if (erro.textContent) return;
+      const botao = form.querySelector('[type="submit"]');
+      const imagem = novaImagem ? { dados: novaImagem.dados, tipo: novaImagem.tipo } : null;
+      salvar(p, imagem, botao, imagem ? 'Enviando print...' : 'Salvando...',
+        () => { gerenciar(); aviso(`${p.nome} foi salvo.`); },
+        msg => { botao.textContent = 'Salvar'; erro.textContent = msg; });
+    });
+
+    busca.addEventListener('input', () => busca.value.trim() ? buscar(busca.value.trim()) : inicio());
+    document.addEventListener('keydown', e => {
+      if (e.key !== 'Escape') return;
+      // Com o menu de tema aberto, Esc só fecha o menu.
+      if (!temaMenu.hidden) { abrirMenuTema(false); temaBotao.focus(); return; }
+      if (conteudo.querySelector('form')) return;
+      if (busca.value) { busca.value = ''; inicio(); }
+      else if (conteudo.querySelector('[data-acao="voltar"]')) trocar(inicio);
+    });
+
+    inicio();
+  </script>
+</body>
+</html>
