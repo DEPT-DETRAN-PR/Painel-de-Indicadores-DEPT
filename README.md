@@ -6,8 +6,6 @@ Link oficial: https://script.google.com/a/macros/detran.pr.gov.br/s/AKfycbzrDMkf
 
 Todo mundo do domínio vê o portal. O acesso a cada painel continua sendo controlado pelo compartilhamento do próprio Looker.
 
-Até novembro de 2026 o portal era um site estático na Vercel, com os painéis escritos no código. O histórico dessa versão está na `main` antes do merge da branch `apps-script`.
-
 ## Regra dos cards
 
 Cada painel pertence a uma divisão, escolhida no cadastro.
